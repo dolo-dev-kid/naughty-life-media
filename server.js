@@ -1,7 +1,7 @@
 
 const express=require('express');const path=require('path');const crypto=require('crypto');
 let MongoClient;try{({MongoClient}=require('mongodb'))}catch(e){}
-const app=express();app.set('trust proxy',1);app.use(express.json());app.use(express.static(path.join(__dirname,'public')));
+const app=express();app.set('trust proxy',1);app.use(express.json());app.get('/og-thumbnail.jpg',(req,res)=>{res.set('Content-Type','image/jpeg');res.set('Cache-Control','public, max-age=86400');res.send(Buffer.from(require('./ogImage'),'base64'))});app.use(express.static(path.join(__dirname,'public')));
 const APP={"name": "Naughty Life Media", "slug": "naughty-life-media", "db": "naughty_life_media", "items": [["Naughty Life Tee", 39], ["Naughty Life Hoodie", 69], ["VIP Show Ticket", 25], ["Media Booking Deposit", 100]]};
 let db=null;const mem={orders:[],bookings:[],testers:[],visits:[]};
 const TESTER_REFS=Array.from({length:12},(_,i)=>'NLM-'+String(i+1).padStart(2,'0'));
