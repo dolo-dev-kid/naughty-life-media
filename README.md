@@ -23,3 +23,18 @@ Pattern: `https://naughty-life-media.onrender.com/tester.html?ref=CODE` — visi
 10. `NLM-10` — https://naughty-life-media.onrender.com/tester.html?ref=NLM-10
 11. `NLM-11` — https://naughty-life-media.onrender.com/tester.html?ref=NLM-11
 12. `NLM-12` — https://naughty-life-media.onrender.com/tester.html?ref=NLM-12
+
+
+## In-app features (not a website wrapper)
+- ❤️ Favorites saved on device (localStorage), visible on home screen
+- 🔔 New Drop Inbox (`GET /api/drops`, read/unread saved on device)
+- 🔎 In-app search + category filter (Merch / Shows / Bookings) + favorites-only
+- 📴 Offline cache via service worker (`/sw.js`) + web app manifest; favorites/drops work offline
+- 📅 Booking/order/tester forms save to MongoDB (`bookings`/`orders`/`testers` collections) via `/api/bookings` etc.
+
+## Store listing copy
+Title: **Naughty Life Media** (clean title — no store/trademark wording in title, subtitle, or keywords)
+
+Description: Naughty Life Media by Legendary Legacy — media, shows, bookings and merch for adults 18+. Save favorites on your device, search and filter the catalog, get new drops in the in-app inbox, book media/shows in-app, and keep using your favorites offline.
+
+This app was not created or endorsed by Amazon.

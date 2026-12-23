@@ -12,7 +12,9 @@ async function save(coll,doc){doc._id=crypto.randomUUID();doc.createdAt=new Date
 async function list(coll){if(db)return db.collection(coll).find({}).sort({createdAt:-1}).limit(200).toArray();return [...mem[coll]].reverse()}
 function pinOk(req){const pin=process.env.ADMIN_PIN;if(!pin)return false;const given=req.headers['x-admin-pin']||'';const a=Buffer.from(String(given)),b=Buffer.from(String(pin));return a.length===b.length&&crypto.timingSafeEqual(a,b)}
 function admin(req,res,next){if(!process.env.ADMIN_PIN)return res.status(503).json({error:'Admin not configured — set ADMIN_PIN in Render Environment'});if(!pinOk(req))return res.status(401).json({error:'Wrong PIN — check ADMIN_PIN in Render Environment'});next()}
-app.get('/health',(req,res)=>res.json({ok:true,app:APP.slug,db:db?'connected':'memory-fallback',adminConfigured:!!process.env.ADMIN_PIN}));
+app.get('/health',(req,res)=>res.json({ok:true,app:APP.slug,db:db?'connected':'memory-fallback',adminConfigured:!!process.env.ADMIN_PIN,features:{favoritesLocal:true,newDropInbox:true,searchFilter:true,offlineCache:true,bookingMongo:!!db}}));
+const DROPS=[{id:'drop-2026-12-23',title:'Naughty Life Media app update',body:'Favorites, search, offline mode and the New Drop Inbox are live in-app.',date:'2026-12-23'},{id:'drop-vip',title:'VIP Show Ticket',body:'VIP tickets and media booking deposits are open in the app.',date:'2026-12-23'}];
+app.get('/api/drops',(req,res)=>res.json({drops:DROPS}));
 app.get('/api/items',(req,res)=>res.json(APP.items.map(([name,price],i)=>({id:i+1,name,price}))));
 app.post('/api/orders',async(req,res)=>{const{name,contact,item}=req.body||{};if(!name||!contact||!item)return res.status(400).json({error:'name, contact, item required'});res.json(await save('orders',{name,contact,item,note:'Awaiting payment confirmation — no auto-charge'}))});
 app.post('/api/bookings',async(req,res)=>{const{name,contact,details}=req.body||{};if(!name||!contact)return res.status(400).json({error:'name and contact required'});res.json(await save('bookings',{name,contact,details:details||''}))});
